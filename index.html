@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <style>
+    body {
+      margin: 0;
+      background: #B0B0B0;
+    }
+    
+    .box {
+      border: 2px solid;
+      border-radius: 30px;
+      height: 33rem;
+      width: 21rem;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #414146;
+    }
+    #hien {
+      border-radius: 30px;
+      height: 6rem;
+      width: 20.5rem;
+      font-size: 1.5rem;
+      background: #7F808B;
+      color: white;
+    }
+    .key {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 10px 0 5px 30px
+    }
+    button {
+      height: 3.7rem;
+      width: 3.7rem;
+      border: 1px solid #848281;
+      border-radius: 20px;
+      background: #8C8C8C;
+      color: white;
+    }
+    button:hover {
+      background: #AAAAAA;
+    }
+    #nutXoa {
+      background: #FF550E;
+      border: 1px solid #FF550E;
+    }
+    #nutBang {
+      background: #FF550E;
+      border: 1px solid #FF550E;
+    }
+   #nutXoa:hover {
+      background: #FF763D;
+      border: 1px solid #FF763D;
+    }
+    #nutBang:hover {
+      background: #FF763D;
+      border: 1px solid #FF763D;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="box">
+  <input id="hien" type="text" disabled/><br>
+  <div class="key">
+  <button onclick="hienSo('+')">+</button>
+  <button onclick="hienSo('-')">-</button>
+  <button onclick="hienSo('*')">×</button>
+  <button onclick="hienSo('/')">÷</button>
+  <button onclick="hienSo('**')">^</button>
+  <button onclick="hienSo('.')">.</button>
+  <button onclick="hienSo(1)">1</button>
+  <button onclick="hienSo(2)">2</button>
+  <button onclick="hienSo(3)">3</button>
+  <button onclick="hienSo(4)">4</button>
+  <button onclick="hienSo(5)">5</button>
+  <button onclick="hienSo(6)">6</button>
+  <button onclick="hienSo(7)">7</button>
+  <button onclick="hienSo(8)">8</button>
+  <button onclick="hienSo(9)">9</button>
+  <button onclick="hienSo(0)">0</button>
+  <button onclick="xoaHet()" id="nutXoa">AC</button>
+  <button onclick="tinhTong()" id="nutBang">=</button>
+  </div>
+  </div>
+  
+  <script>
+  const manHinh = document.getElementById("hien");
+  
+    function hienSo(so) {
+      manHinh.value += so
+    }
+    
+    function tinhTong() {
+      try {
+        manHinh.value = eval(manHinh.value);
+      } catch (error) {
+        manHinh.value = "Lỗi";
+      }
+    }
+    
+    function xoaHet() {
+      manHinh.value = ""
+    }
+  </script>
+</body>
+
